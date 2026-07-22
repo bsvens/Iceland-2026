@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Iceland · Fire &amp; Ice · Oct 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#080B11; --night2:#0D131C; --panel:#111925; --panel2:#16202D;
+  --ice:#6AA9DE; --ice-deep:#2C6494; --fire:#FF5A1F; --fire-deep:#C82D03;
+  --frost:#EAF2F6; --slate:#8092A0; --line:rgba(255,255,255,.08);
+  --au1:#5B72E8; --au2:#9B5CF0; --au3:#3FA9D8;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;background:#080B11}
+body{background:#080B11;color:#EAF2F6;font-family:'Inter',sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;min-height:100vh}
+body::before{content:"";position:fixed;inset:0;background:#080B11;z-index:-1;pointer-events:none}
+.tab,.hero,.foot{background:#080B11}
+h1,h2,h3,.disp{font-family:'Oswald',sans-serif;text-transform:uppercase;letter-spacing:.02em;font-weight:600;line-height:1.05}
+.mono{font-family:'Space Mono',monospace}
+
+.nav{position:sticky;top:0;z-index:50;display:flex;gap:2px;padding:10px 14px;
+  background:rgba(8,11,17,.9);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav button{flex:0 0 auto;background:none;border:none;color:var(--slate);font-family:'Oswald',sans-serif;
+  text-transform:uppercase;letter-spacing:.08em;font-size:13px;font-weight:500;padding:8px 14px;border-radius:999px;cursor:pointer;transition:.2s;white-space:nowrap}
+.nav button:hover{color:var(--frost)}
+.nav button.on{color:#080B11;background:linear-gradient(90deg,var(--ice),#b9d6ec)}
+
+.wrap{max-width:920px;margin:0 auto;padding:0 18px}
+.tab{display:none;animation:fade .5s ease}
+.tab.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+.hero{position:relative;padding:64px 0 48px;overflow:hidden;border-bottom:1px solid var(--line);background:#080B11}
+.aurora{position:absolute;inset:-40% -20% auto -20%;height:58%;filter:blur(64px);opacity:.42;pointer-events:none;
+  background:linear-gradient(100deg,transparent,var(--au1),var(--au2),var(--au3),transparent);
+  background-size:200% 100%;animation:drift 16s ease-in-out infinite}
+.aurora.two{top:auto;bottom:-32%;opacity:.22;animation-duration:22s;animation-direction:reverse}
+@keyframes drift{0%,100%{background-position:0% 0;transform:skewY(-4deg)}50%{background-position:100% 0;transform:skewY(3deg)}}
+@media(prefers-reduced-motion:reduce){.aurora{animation:none}}
+.eyebrow{font-family:'Space Mono',monospace;color:var(--ice);font-size:12px;letter-spacing:.3em;text-transform:uppercase;margin-bottom:14px;position:relative}
+.hero h1{font-size:clamp(52px,15vw,120px);font-weight:700;letter-spacing:-.01em;position:relative}
+.hero h1 .amp{background:linear-gradient(180deg,#FF7A3C,var(--fire-deep));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero h1 .ice{background:linear-gradient(180deg,#cfe2f2,var(--ice-deep));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .sub{font-family:'Oswald';font-size:clamp(16px,4vw,22px);color:var(--frost);margin-top:8px;letter-spacing:.04em;position:relative}
+.hero .route{color:var(--slate);font-family:'Space Mono';font-size:13px;margin-top:16px;letter-spacing:.04em;position:relative}
+.crew{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px;position:relative}
+.crew span{font-family:'Space Mono';font-size:12px;padding:5px 11px;border:1px solid var(--line);border-radius:999px;color:var(--slate)}
+.crew span b{color:var(--frost);font-weight:400}
+
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:30px 0}
+.stat{background:var(--night2);padding:18px 14px;text-align:center}
+.stat .n{font-family:'Space Mono';font-size:clamp(20px,5vw,30px);font-weight:700;color:var(--ice)}
+.stat .n.fire{color:var(--fire)}
+.stat .l{font-family:'Oswald';font-size:11px;letter-spacing:.12em;color:var(--slate);text-transform:uppercase;margin-top:4px}
+@media(max-width:560px){.stats{grid-template-columns:repeat(2,1fr)}}
+
+.lead{font-size:17px;color:#cfdae2;margin:26px 0}
+.lead b{color:var(--frost)}
+.section-h{font-size:clamp(26px,7vw,40px);margin:40px 0 6px;font-weight:700}
+.section-sub{color:var(--slate);font-family:'Space Mono';font-size:13px;margin-bottom:22px;letter-spacing:.03em}
+
+.day{background:var(--panel);border:1px solid var(--line);border-radius:16px;margin-bottom:14px;overflow:hidden;transition:.25s}
+.day:hover{border-color:rgba(106,169,222,.3)}
+.day.fire:hover{border-color:rgba(255,90,31,.35)}
+.day-head{display:flex;align-items:center;gap:14px;padding:18px 20px;cursor:pointer}
+.badge{flex:0 0 auto;width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font-family:'Oswald';font-weight:700;font-size:20px;
+  background:linear-gradient(150deg,rgba(106,169,222,.18),rgba(106,169,222,.04));color:var(--ice);border:1px solid rgba(106,169,222,.25)}
+.day.fire .badge{background:linear-gradient(150deg,rgba(255,90,31,.18),rgba(255,90,31,.04));color:var(--fire);border-color:rgba(255,90,31,.3)}
+.day-head .t{flex:1;min-width:0}
+.day-head .d{font-family:'Space Mono';font-size:11px;color:var(--slate);letter-spacing:.1em;text-transform:uppercase}
+.day-head .ti{font-family:'Oswald';font-size:19px;font-weight:600;letter-spacing:.01em;margin-top:1px}
+.day-head .stay{font-family:'Space Mono';font-size:11px;color:var(--slate);text-align:right;flex:0 0 auto;max-width:34%}
+.day-head .stay b{color:var(--ice);font-weight:400}
+.day.fire .day-head .stay b{color:var(--fire)}
+.chev{transition:.3s;color:var(--slate);flex:0 0 auto}
+.day.open .chev{transform:rotate(90deg)}
+.day-body{max-height:0;overflow:hidden;transition:max-height .45s ease}
+.day.open .day-body{max-height:2600px}
+.day-inner{padding:2px 20px 20px 20px;border-top:1px solid var(--line)}
+.stop{display:flex;gap:14px;padding:9px 0}
+.stop .tm{flex:0 0 62px;font-family:'Space Mono';font-size:12px;color:var(--ice);padding-top:1px}
+.day.fire .stop .tm{color:var(--fire)}
+.stop .tm.bonus{color:var(--au3);font-size:10px}
+.stop .sx{flex:1;font-size:14px;color:#d3dde4}
+.stop .sx b{color:var(--frost)}
+.mp{display:inline-flex;align-items:center;gap:3px;font-family:'Space Mono';font-size:10px;color:var(--ice);border:1px solid rgba(106,169,222,.3);
+  border-radius:6px;padding:1px 6px;margin-left:6px;white-space:nowrap;transition:.2s;vertical-align:middle;text-decoration:none}
+.day.fire .mp{color:var(--fire);border-color:rgba(255,90,31,.3)}
+.mp:hover{background:rgba(106,169,222,.12)}
+.day.fire .mp:hover{background:rgba(255,90,31,.12)}
+.meal{margin-top:12px;font-family:'Space Mono';font-size:11.5px;color:var(--slate);background:rgba(255,255,255,.03);border-left:2px solid var(--fire);padding:8px 12px;border-radius:0 8px 8px 0}
+.meal b{color:#cbd5db;font-weight:400}
+
+.tbl{width:100%;border-collapse:collapse;font-family:'Space Mono';font-size:13px;margin:8px 0 4px}
+.tbl th{text-align:left;color:var(--slate);font-weight:400;font-size:11px;letter-spacing:.06em;text-transform:uppercase;padding:8px 10px;border-bottom:1px solid var(--line)}
+.tbl td{padding:9px 10px;border-bottom:1px solid rgba(255,255,255,.05)}
+.tbl td.r,.tbl th.r{text-align:right}
+.tbl .tot td{border-top:1px solid var(--line);border-bottom:none;color:var(--frost);font-weight:700}
+.tbl .tot td.r{color:var(--ice)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:14px}
+.card h3{font-size:18px;color:var(--frost);margin-bottom:4px}
+.card .cap{font-family:'Space Mono';font-size:11px;color:var(--slate);letter-spacing:.05em;margin-bottom:12px}
+.big{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin:14px 0}
+@media(max-width:560px){.big{grid-template-columns:1fr}}
+.big .o{background:var(--night2);border:1px solid var(--line);border-radius:12px;padding:16px;text-align:center}
+.big .o .who{font-family:'Oswald';font-size:14px;letter-spacing:.05em;color:var(--slate);text-transform:uppercase}
+.big .o .amt{font-family:'Space Mono';font-size:24px;font-weight:700;color:var(--ice);margin-top:6px}
+.big .o small{display:block;font-family:'Space Mono';font-size:10px;color:var(--slate);margin-top:4px}
+
+.brief{border-left:2px solid var(--ice);padding:2px 0 2px 20px;margin:20px 0}
+.brief.fire{border-color:var(--fire)}
+.brief h3{font-size:19px;margin-bottom:6px}
+.brief p{color:#c3cfd7;font-size:15px;margin-bottom:8px}
+.brief .k{font-family:'Space Mono';font-size:11px;color:var(--ice);letter-spacing:.1em;text-transform:uppercase}
+.brief.fire .k{color:var(--fire)}
+.cut{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.cut span{font-family:'Space Mono';font-size:11px;color:var(--slate);border:1px dashed var(--line);border-radius:8px;padding:5px 10px}
+.cut span s{color:#5b6b77}
+
+.form{display:grid;grid-template-columns:2fr 1fr;gap:10px;margin:14px 0}
+@media(max-width:560px){.form{grid-template-columns:1fr}}
+.form input,.form select{background:var(--night);border:1px solid var(--line);color:var(--frost);font-family:'Space Mono';font-size:13px;padding:11px 12px;border-radius:10px;width:100%}
+.form input:focus,.form select:focus{outline:2px solid var(--ice);border-color:transparent}
+.row3{display:grid;grid-template-columns:1fr 1fr auto;gap:10px}
+@media(max-width:560px){.row3{grid-template-columns:1fr 1fr}}
+.btn{background:linear-gradient(90deg,var(--fire),var(--fire-deep));color:#fff;border:none;font-family:'Oswald';text-transform:uppercase;letter-spacing:.08em;font-size:14px;font-weight:600;padding:12px 20px;border-radius:10px;cursor:pointer;transition:.2s}
+.btn:hover{filter:brightness(1.1)}
+.btn.ghost{background:none;border:1px solid var(--line);color:var(--slate)}
+.exp{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.05);font-family:'Space Mono';font-size:13px}
+.exp .desc{flex:1;color:#d3dde4}
+.exp .desc small{display:block;color:var(--slate);font-size:10px}
+.exp .val{color:var(--ice);font-weight:700}
+.exp .per{color:var(--slate);font-size:11px;min-width:80px;text-align:right}
+.exp .del{background:none;border:none;color:#5b6b77;cursor:pointer;font-size:15px;padding:2px 6px}
+.exp .del:hover{color:var(--fire)}
+.empty{font-family:'Space Mono';font-size:13px;color:var(--slate);text-align:center;padding:26px 0}
+.note{font-family:'Space Mono';font-size:11px;color:var(--slate);margin-top:12px;line-height:1.6}
+.foot{text-align:center;color:var(--slate);font-family:'Space Mono';font-size:11px;padding:50px 0 40px;letter-spacing:.05em}
+.foot .fi{color:var(--fire)}.foot .ii{color:var(--ice)}
+</style>
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <button class="on" data-t="home">Home</button>
+  <button data-t="days">Days</button>
+  <button data-t="budget">Budget</button>
+  <button data-t="plan">The Plan</button>
+  <button data-t="tracker">Tracker</button>
+</nav>
+
+<!-- HOME -->
+<section class="tab on" id="home">
+  <div class="hero">
+    <div class="aurora"></div><div class="aurora two"></div>
+    <div class="wrap">
+      <div class="eyebrow">South Coast Expedition · Oct 7–13 2026</div>
+      <h1>FIRE <span class="amp">&amp;</span> <span class="ice">ICE</span></h1>
+      <div class="sub">Iceland · 7 Days · 3 Couples</div>
+      <div class="route">REYKJAVÍK → VÍK → HALI → SELFOSS → KEF</div>
+      <div class="crew"><span><b>Beck</b> + Anicka</span><span><b>Cameron</b> + Lanie</span><span><b>Chloe</b> + Kyle</span></div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="stats">
+      <div class="stat"><div class="n">7</div><div class="l">Days</div></div>
+      <div class="stat"><div class="n fire">1,400</div><div class="l">Km driven</div></div>
+      <div class="stat"><div class="n">~10h</div><div class="l">Daylight</div></div>
+      <div class="stat"><div class="n fire">~$2.1k</div><div class="l">Per person</div></div>
+    </div>
+    <p class="lead">A tight, activity-packed run down Iceland's south coast — <b>glacier ice cave under an active volcano, a zodiac through the icebergs, sunset horseback on black sand, waterfalls you walk behind, and the northern lights chased every clear night.</b> No filler days, no ring-road death march. Every marquee stop the season allows, and the discipline to skip the ones it doesn't.</p>
+    <div class="section-h">The Shape</div>
+    <div class="section-sub">// what each day is built around</div>
+    <table class="tbl">
+      <tr><th>Day</th><th>Base</th><th>Anchor</th></tr>
+      <tr><td>Wed 7</td><td>Reykjavík</td><td>Land &amp; thaw — geothermal soak</td></tr>
+      <tr><td>Thu 8</td><td>Reykjavík</td><td>Golden Circle + Geysir</td></tr>
+      <tr><td>Fri 9</td><td>Vík</td><td>South-coast waterfalls + black sand</td></tr>
+      <tr><td>Sat 10</td><td>Vík</td><td>Katla ice cave + sunset horses</td></tr>
+      <tr><td>Sun 11</td><td>Hali</td><td>Jökulsárlón glacier lagoon</td></tr>
+      <tr><td>Mon 12</td><td>Selfoss</td><td>Stokksnes + the drive west</td></tr>
+      <tr><td>Tue 13</td><td>→ KEF</td><td>Hot-spring hike + Reykjanes + fly</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- DAYS -->
+<section class="tab" id="days">
+  <div class="wrap">
+    <div class="section-h" style="margin-top:32px">Day by Day</div>
+    <div class="section-sub">// tap a day to open · tap 📍 to open Google Maps</div>
+    <div id="dayList"></div>
+  </div>
+</section>
+
+<!-- BUDGET -->
+<section class="tab" id="budget">
+  <div class="wrap">
+    <div class="section-h" style="margin-top:32px">Budget</div>
+    <div class="section-sub">// overall trip cost · per couple · USD</div>
+
+    <div class="card">
+      <h3>Prepaids — booked &amp; paid</h3>
+      <div class="cap">FLIGHTS PER COUPLE · EVERYTHING ELSE SPLIT ACROSS THE GROUP</div>
+      <table class="tbl">
+        <tr><th>Item</th><th class="r">Total</th><th class="r">Per couple</th></tr>
+        <tr><td>Flights</td><td class="r">—</td><td class="r">776.00</td></tr>
+        <tr><td>Van — ACE Rifter, 7 days</td><td class="r">513.68</td><td class="r">171.23</td></tr>
+        <tr><td>Katla ice cave</td><td class="r">1425.92</td><td class="r">475.31</td></tr>
+        <tr><td>Jökulsárlón zodiac</td><td class="r">796.80</td><td class="r">265.60</td></tr>
+        <tr><td>Black-sand horse riding</td><td class="r">~732</td><td class="r">244.00</td></tr>
+        <tr><td>Aska — Reykjavík (2 nt)</td><td class="r">702.56</td><td class="r">234.19</td></tr>
+        <tr><td>Reynir — Vík (2 nt)</td><td class="r">1358.05</td><td class="r">452.68</td></tr>
+        <tr><td>Skyrhúsið — Hali (1 nt)</td><td class="r">631.37</td><td class="r">210.46</td></tr>
+        <tr><td>Bella — Selfoss (1 nt)</td><td class="r">299.96</td><td class="r">99.99</td></tr>
+        <tr><td>La Quinta — Seattle</td><td class="r">208.00</td><td class="r">104.00</td></tr>
+        <tr class="tot"><td>Prepaid per couple</td><td class="r"></td><td class="r">~3,033</td></tr>
+      </table>
+    </div>
+
+    <div class="card">
+      <h3>In-trip — estimated</h3>
+      <div class="cap">FOOD IS THE SWING — COOKING KEEPS IT LOW</div>
+      <table class="tbl">
+        <tr><th>Item</th><th class="r">Per couple</th></tr>
+        <tr><td>Fuel + km road tax</td><td class="r">90</td></tr>
+        <tr><td>Food (7 days)</td><td class="r">660</td></tr>
+        <tr><td>Entries + Friðheimar</td><td class="r">160</td></tr>
+        <tr><td>Data + duty-free + buffer</td><td class="r">170</td></tr>
+        <tr class="tot"><td>In-trip subtotal</td><td class="r">1,080</td></tr>
+      </table>
+    </div>
+
+    <div class="card">
+      <h3>All-in</h3>
+      <div class="cap">PREPAID + IN-TRIP · UNDER THE $2,290 FIRST CUT</div>
+      <div class="big">
+        <div class="o"><div class="who">Per couple</div><div class="amt">~$4,113</div><small>Beck &amp; Cameron</small></div>
+        <div class="o"><div class="who">Per couple</div><div class="amt">~$4,009</div><small>Kyle &amp; Chloe · no Seattle</small></div>
+        <div class="o"><div class="who">Per person</div><div class="amt">~$2,057</div><small>all-in</small></div>
+      </div>
+      <p class="note">Full line-item breakdown and the who-owes-who settle-up live in the shared Google Sheet.</p>
+    </div>
+  </div>
+</section>
+
+<!-- THE PLAN -->
+<section class="tab" id="plan">
+  <div class="wrap">
+    <div class="section-h" style="margin-top:32px">The Plan</div>
+    <div class="section-sub">// why it's built this way — the efficiency case</div>
+    <div class="brief"><div class="k">Route · South coast, not the ring road</div><h3>Depth over distance</h3>
+      <p>Six nights, ~10 hours of shrinking daylight, first snow up north, a 2WD van against a fixed 7:45pm flight. The full ring road (1,332 km) would mean night-driving the weather-exposed north and east. Instead we run the densest cluster of marquee stops with short drives and bail-outs when weather turns.</p></div>
+    <div class="brief fire"><div class="k">Vehicle · One van, not two SUVs</div><h3>~⅔ off the wheels</h3>
+      <p>A single 7-seat van at $514 for the week replaces two SUVs (~$1,000+). Cameron drives the manual, fuel drops to one tank-burner. One rule: soft duffels, since six + bags is snug.</p></div>
+    <div class="brief"><div class="k">Lodging · Self-sourced, moving forward each night</div><h3>Always toward the airport</h3>
+      <p>Reykjavík → Vík → Hali → Selfoss, no backtracking. Beck sourced every stay directly and came in under the hotel-tier estimate — a whole apartment where it beats rooms, guesthouses where it doesn't, and a kitchen in Vík so five of seven dinners are cooked in.</p></div>
+    <div class="brief fire"><div class="k">Spend · Where it went, and didn't</div><h3>$10 pools over $100 lagoons</h3>
+      <p>Four geothermal soaks for pocket change instead of one glossy lagoon ticket. The splurges are the experiences that can't be replaced — ice cave, zodiac, sunset horses. Result: ~$2,057/person all-in, under the $2,290 first cut.</p></div>
+    <div class="brief"><div class="k">Discipline · Weighed and cut</div><h3>What we're skipping — on purpose</h3>
+      <div class="cut">
+        <span><s>Silfra snorkel</s> — Cook Islands beat it</span>
+        <span><s>Blue / Sky Lagoon</s> — soaking 3× cheaper</span>
+        <span><s>Plane wreck</s> — dull long walk</span>
+        <span><s>Whale watching</s> — off-season, wrong side</span>
+        <span><s>Full ring road</s> — 2WD, Oct dark, fixed flight</span>
+      </div></div>
+    <div class="brief fire"><div class="k">The one live risk</div><h3>No weather buffer</h3>
+      <p>Reaching Hali means Day 5 is the exposed flank with no spare day. If the forecast turns ugly, drop the eastern push and stay put rather than white-knuckle a storm drive. Decide on the day, not in advance.</p></div>
+  </div>
+</section>
+
+<!-- TRACKER -->
+<section class="tab" id="tracker">
+  <div class="wrap">
+    <div class="section-h" style="margin-top:32px">Group Expenses</div>
+    <div class="section-sub">// log a shared cost · it splits per couple</div>
+    <div class="card">
+      <div class="form">
+        <input id="exDesc" placeholder="What was it? (e.g. Bónus run)">
+        <input id="exAmt" type="number" inputmode="decimal" placeholder="Amount (USD)">
+      </div>
+      <div class="row3">
+        <select id="exPay"><option>Beck</option><option>Cameron</option><option>Kyle</option></select>
+        <select id="exSplit"><option value="3">÷ 3 couples</option><option value="2">÷ 2 couples</option></select>
+        <button class="btn" id="exAdd">Add</button>
+      </div>
+      <p class="note">Enter the USD amount from your bank (they handle the ISK conversion). Switch to ÷2 after Kyle &amp; Chloe leave Oct 13. Saves to this device once the site is live.</p>
+    </div>
+    <div class="card">
+      <h3>Log</h3>
+      <div class="cap" id="totLine">TOTAL $0.00 · PER COUPLE $0.00</div>
+      <div id="expList"><div class="empty">No expenses yet — add your first shared cost above.</div></div>
+      <button class="btn ghost" id="exClear" style="margin-top:16px;width:100%">Clear all</button>
+    </div>
+  </div>
+</section>
+
+<div class="foot">Built for the crew · <span class="fi">FIRE</span> &amp; <span class="ii">ICE</span> · Iceland Oct 2026</div>
+
+<script>
+const DAYS=[
+ {n:1,date:"Wed · Oct 7",title:"Land & Thaw",stay:"Aska",base:"Reykjavík",fire:false,open:true,
+  stops:[
+   {tm:"9:25",tx:"Land <b>KEF</b>, pick up the van, grab duty-free.",place:"Keflavik Airport"},
+   {tm:"12:00",tx:"<b>Laugardalslaug</b> public pool — jet-lag soak (~$10).",place:"Laugardalslaug"},
+   {tm:"1:30",tx:"🛒 Grocery run before check-in — 2 dinners + 2 breakfasts.",place:"Bonus Fiskislod Reykjavik"},
+   {tm:"2:00",tx:"Check into <b>Aska</b>, drop bags.",place:"Aska Apartment Lokastigur 10 Reykjavik"},
+   {tm:"2:30",tx:"🚶 <b>Old-town loop on foot</b> (2–3 hrs, all near Aska) — start at <b>Hallgrímskirkja</b>, up the tower for the city view.",place:"64.1420229,-21.9265494"},
+   {tm:"3:00",tx:"<b>Brauð & Co</b> — the famous cinnamon roll (bakery closes 5pm).",place:"64.1440791,-21.9259781"},
+   {tm:"3:20",tx:"<b>Rainbow Street</b> → <b>Laugavegur</b> — shops, wool, vintage, cafés.",place:"64.1453465,-21.9278728"},
+   {tm:"4:15",tx:"<b>Harpa</b> — glass-honeycomb concert hall on the water, free inside.",place:"64.1502464,-21.9322805"},
+   {tm:"4:45",tx:"<b>Sun Voyager</b> — steel Viking ship on the seafront at golden hour.",place:"64.1476306,-21.9222847"},
+   {tm:"5:15",tx:"<b>Old Harbour</b> (optional) — boats &amp; seafood, or loop back to Aska.",place:"64.1509974,-21.9436016"}],
+  meal:"Cook in at Aska, then aurora hunt if skies clear."},
+ {n:2,date:"Thu · Oct 8",title:"Golden Circle",stay:"Aska",base:"Reykjavík",fire:true,
+  stops:[
+   {tm:"9:15",tx:"<b>Þingvellir</b> — walk the rift between two continents.",place:"Thingvellir National Park"},
+   {tm:"11:00",tx:"<b>Geysir</b> erupts every 5–10 min.",place:"Geysir"},
+   {tm:"11:45",tx:"<b>Gullfoss</b> — the golden waterfall.",place:"64.3270716,-20.1199478"},
+   {tm:"1:15",tx:"🌿 <b>Hrunalaug</b> hot spring — quick soak (~$17).",place:"64.1327657,-20.2551249"},
+   {tm:"3:30",tx:"🍅 <b>Friðheimar</b> greenhouse lunch (booked).",place:"Fridheimar"},
+   {tm:"5:00",tx:"<b>Kerið</b> crater lake, then back for aurora.",place:"Kerid Crater"}],
+  meal:"Big meal = Friðheimar lunch. Light dinner at Aska."},
+ {n:3,date:"Fri · Oct 9",title:"Waterfalls & Black Sand",stay:"Reynir",base:"Vík",fire:false,
+  stops:[
+   {tm:"11:00",tx:"<b>Seljalandsfoss</b> (walk behind) + hidden <b>Gljúfrabúi</b>.",place:"Seljalandsfoss"},
+   {tm:"12:30",tx:"<b>Skógafoss</b> + <b>Kvernufoss</b> behind the museum.",place:"Skogafoss"},
+   {tm:"2:30",tx:"<b>Dyrhólaey</b> arch → <b>Reynisfjara</b>. ⚠ Sneaker waves — stay back.",place:"Reynisfjara Black Sand Beach"},
+   {tm:"4:00",tx:"🛒 Grocery in Vík, check into Reynir.",place:"Guesthouse Reynir Vik"}],
+  meal:"Cook in at Reynir. Best aurora odds — dark & rural."},
+ {n:4,date:"Sat · Oct 10",title:"Ice Cave & Sunset Horses",stay:"Reynir",base:"Vík",fire:true,
+  stops:[
+   {tm:"10:00",tx:"🧊 <b>Katla ice cave + glacier super-jeep</b> (booked) — crampons, blue ice under a volcano.",place:"Katlatrack Vik"},
+   {tm:"2:00",tx:"Back in Vík — refuel, late lunch, rest.",place:"Vik i Myrdal"},
+   {tm:"5:00",tx:"🐴 <b>Black-sand horse riding</b> (booked) — golden hour on Víkurfjara. Dress warm.",place:"Vik Horse Adventure"}],
+  meal:"Cook in at Reynir (~7pm). Aurora round two."},
+ {n:5,date:"Sun · Oct 11",title:"Glacier Lagoon",stay:"Skyrhúsið",base:"Hali",fire:false,
+  stops:[
+   {tm:"7:30",tx:"Early start — the 11:40 zodiac is fixed.",place:""},
+   {tm:"8:30",tx:"<b>Eldhraun</b> moss → <b>Fjaðrárgljúfur</b> canyon → <b>Fjallsárlón</b>.",place:"Fjadrargljufur Canyon"},
+   {tm:"11:40",tx:"🚤 <b>Jökulsárlón zodiac</b> (booked) — among the icebergs.",place:"Jokulsarlon Glacier Lagoon"},
+   {tm:"2:00",tx:"<b>Diamond Beach</b> — icebergs on black sand.",place:"Diamond Beach Iceland"}],
+  meal:"Dinner at Þórbergssetur, Hali. Aurora."},
+ {n:6,date:"Mon · Oct 12",title:"Stokksnes + Drive West",stay:"Bella",base:"Selfoss",fire:false,
+  stops:[
+   {tm:"8:10",tx:"📸 <b>Stokksnes / Vestrahorn</b> at sunrise + Viking Café waffles.",place:"Stokksnes"},
+   {tm:"11:30",tx:"<b>Skaftafell / Svartifoss</b> basalt-column hike.",place:"Svartifoss"},
+   {tm:"1:00",tx:"Lunch — <b>Systrakaffi</b>, Kirkjubæjarklaustur.",place:"Systrakaffi Kirkjubaejarklaustur"},
+   {tm:"BONUS",bonus:true,tx:"Svínafellsjökull glacier tongue if you're ahead.",place:"Svinafellsjokull"},
+   {tm:"5:00",tx:"🛒 Grocery in Selfoss, check into <b>Bella</b>.",place:"Bella Apartments Selfoss"}],
+  meal:"Cook in at Bella. Last strong aurora window."},
+ {n:7,date:"Tue · Oct 13",title:"Hot Spring, Reykjanes & Fly",stay:"→ KEF 7:45pm",base:"",fire:true,
+  stops:[
+   {tm:"8:45",tx:"🥾 <b>Reykjadalur</b> hot-spring hike — soak in the warm river.",place:"Reykjadalur Hot Spring Thermal River"},
+   {tm:"1:15",tx:"<b>Reykjanes</b> — Bridge Between Continents, Gunnuhver, lighthouse.",place:"Bridge Between Continents Iceland"},
+   {tm:"BONUS",bonus:true,tx:"Seltún / Krýsuvík geothermal if time.",place:"Seltun Geothermal Krysuvik"},
+   {tm:"4:30",tx:"Refuel, drop van at KEF, fly 7:45pm.",place:"Keflavik Airport"}],
+  meal:"Group splits: 4 fly home (Seattle o/night); Kyle & Chloe stay to Oct 15."}
+];
+function mapLink(p){if(!p)return'';const u='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p);
+  return ' <a class="mp" href="'+u+'" target="_blank" rel="noopener">📍 Map</a>';}
+document.getElementById('dayList').innerHTML=DAYS.map(function(d){
+  var stops=d.stops.map(function(s){return '<div class="stop"><div class="tm'+(s.bonus?' bonus':'')+'">'+s.tm+'</div><div class="sx">'+s.tx+mapLink(s.place)+'</div></div>';}).join('');
+  return '<div class="day'+(d.fire?' fire':'')+(d.open?' open':'')+'">'+
+    '<div class="day-head"><div class="badge">'+d.n+'</div>'+
+      '<div class="t"><div class="d">'+d.date+'</div><div class="ti">'+d.title+'</div></div>'+
+      '<div class="stay">'+d.stay+(d.base?'<br><b>'+d.base+'</b>':'')+'</div><div class="chev">▶</div></div>'+
+    '<div class="day-body"><div class="day-inner">'+stops+'<div class="meal"><b>'+d.meal+'</b></div></div></div></div>';
+}).join('');
+
+document.getElementById('nav').addEventListener('click',function(e){
+  var b=e.target.closest('button'); if(!b)return;
+  document.querySelectorAll('.nav button').forEach(function(x){x.classList.remove('on')});
+  document.querySelectorAll('.tab').forEach(function(x){x.classList.remove('on')});
+  b.classList.add('on'); document.getElementById(b.dataset.t).classList.add('on');
+  window.scrollTo({top:0,behavior:'smooth'});
+});
+document.getElementById('dayList').addEventListener('click',function(e){
+  if(e.target.closest('.mp'))return;
+  var h=e.target.closest('.day-head'); if(h)h.parentElement.classList.toggle('open');
+});
+
+var store={mem:{},
+  load:function(k,f){try{var v=localStorage.getItem(k);return v?JSON.parse(v):f}catch(e){return this.mem[k]!=null?this.mem[k]:f}},
+  save:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){this.mem[k]=v}}};
+var expenses=store.load('ice_expenses',[]);
+function usd(x){return '$'+x.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}
+function render(){
+  var list=document.getElementById('expList');
+  if(!expenses.length){list.innerHTML='<div class="empty">No expenses yet — add your first shared cost above.</div>';}
+  else{list.innerHTML=expenses.map(function(e,i){var per=e.amt/e.split;
+    return '<div class="exp"><div class="desc">'+(e.desc||'Expense')+'<small>'+e.pay+' paid · ÷'+e.split+'</small></div>'+
+      '<div class="val">'+usd(e.amt)+'</div><div class="per">'+usd(per)+'/couple</div>'+
+      '<button class="del" data-i="'+i+'" aria-label="Delete">✕</button></div>';}).join('');}
+  var total=expenses.reduce(function(s,e){return s+e.amt},0);
+  var per=expenses.reduce(function(s,e){return s+e.amt/e.split},0);
+  document.getElementById('totLine').textContent='TOTAL '+usd(total)+' · PER COUPLE '+usd(per);
+}
+function add(){
+  var amt=parseFloat(document.getElementById('exAmt').value);
+  if(!amt||amt<=0){document.getElementById('exAmt').focus();return;}
+  expenses.push({desc:document.getElementById('exDesc').value.trim(),amt:amt,
+    pay:document.getElementById('exPay').value,split:+document.getElementById('exSplit').value});
+  store.save('ice_expenses',expenses);
+  document.getElementById('exDesc').value='';document.getElementById('exAmt').value='';
+  document.getElementById('exDesc').focus(); render();
+}
+document.getElementById('exAdd').addEventListener('click',add);
+document.getElementById('exAmt').addEventListener('keydown',function(e){if(e.key==='Enter')add()});
+document.getElementById('expList').addEventListener('click',function(e){
+  var b=e.target.closest('.del'); if(!b)return;
+  expenses.splice(+b.dataset.i,1); store.save('ice_expenses',expenses); render();});
+document.getElementById('exClear').addEventListener('click',function(){
+  if(expenses.length&&confirm('Clear all logged expenses?')){expenses=[];store.save('ice_expenses',expenses);render();}});
+render();
+</script>
+</body>
+</html>
