@@ -140,6 +140,15 @@ h1,h2,h3,.disp{font-family:'Oswald',sans-serif;text-transform:uppercase;letter-s
 .exp .del:hover{color:var(--fire)}
 .empty{font-family:'Space Mono';font-size:13px;color:var(--slate);text-align:center;padding:26px 0}
 .note{font-family:'Space Mono';font-size:11px;color:var(--slate);margin-top:12px;line-height:1.6}
+.gcard{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:15px 17px;margin-bottom:10px}
+.gcard.hid{border-color:rgba(255,90,31,.35)}
+.gh{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:6px}
+.gs{font-family:'Oswald';font-size:17px;font-weight:600;letter-spacing:.01em;color:var(--frost)}
+.gcard.hid .gs{color:var(--fire)}
+.gtag{font-family:'Space Mono';font-size:9px;letter-spacing:.12em;color:var(--fire);border:1px solid rgba(255,90,31,.4);border-radius:5px;padding:1px 6px}
+.gd{font-family:'Space Mono';font-size:10px;color:var(--slate);margin-left:auto;letter-spacing:.08em}
+.gt{font-size:13.5px;color:#c9d5dd;line-height:1.55}
+.gt b{color:var(--frost)}
 .foot{text-align:center;color:var(--slate);font-family:'Space Mono';font-size:11px;padding:50px 0 40px;letter-spacing:.05em}
 .foot .fi{color:var(--fire)}.foot .ii{color:var(--ice)}
 </style>
@@ -149,6 +158,7 @@ h1,h2,h3,.disp{font-family:'Oswald',sans-serif;text-transform:uppercase;letter-s
 <nav class="nav" id="nav">
   <button class="on" data-t="home">Home</button>
   <button data-t="days">Days</button>
+  <button data-t="guide">Guide</button>
   <button data-t="budget">Budget</button>
   <button data-t="plan">The Plan</button>
   <button data-t="tracker">Tracker</button>
@@ -195,6 +205,24 @@ h1,h2,h3,.disp{font-family:'Oswald',sans-serif;text-transform:uppercase;letter-s
     <div class="section-h" style="margin-top:32px">Day by Day</div>
     <div class="section-sub">// tap a day to open · tap 📍 to open Google Maps</div>
     <div id="dayList"></div>
+  </div>
+</section>
+
+<!-- GUIDE -->
+<section class="tab" id="guide">
+  <div class="wrap">
+    <div class="section-h" style="margin-top:32px">From the Parking Lot</div>
+    <div class="section-sub">// you've parked. now what.</div>
+    <div id="guideList"></div>
+    <div class="section-h" style="margin-top:38px;font-size:clamp(22px,6vw,32px)">Food, Fuel &amp; Stores</div>
+    <div class="section-sub">// where to provision along the route</div>
+    <div class="gcard hid" style="margin-bottom:14px">
+      <div class="gh"><span class="gs">⚠ Two things that bite people</span></div>
+      <div class="gt"><b>Pumps want a 4-digit PIN.</b> Most Icelandic stations are unmanned and need a PIN-enabled card — a signature-only US credit card gets declined. Set a PIN on at least two cards before you fly.<br><br>
+      <b>Vínbúðin is the only place to buy alcohol</b> (supermarkets sell none) — and it's <b>closed Sundays</b>. <b>Day 5 is a Sunday.</b> Buy at KEF duty-free on arrival, or top up in Vík by Saturday.</div>
+    </div>
+    <div id="foodList"></div>
+    <p class="note" style="margin-bottom:40px">Parking is paid at most big south-coast sites — use the <b>Parka</b> app. Fines run ~10× the fee, and some lots are camera-enforced with the bill sent to the rental company.</p>
   </div>
 </section>
 
@@ -304,6 +332,48 @@ h1,h2,h3,.disp{font-family:'Oswald',sans-serif;text-transform:uppercase;letter-s
 <div class="foot">Built for the crew · <span class="fi">FIRE</span> &amp; <span class="ii">ICE</span> · Iceland Oct 2026</div>
 
 <script>
+const GUIDE=[
+ {s:"Laugardalslaug",d:"Day 1",hidden:true,t:"⚠ <b>Shower naked, with soap, before you get in.</b> No swimsuit in the shower. It's posted, attendants enforce it, and it's the #1 way tourists get called out in Iceland — the pools use minimal chlorine, so the rule is non-negotiable. Bring flip-flops; lockers take a wristband. Cheapest geothermal soak you'll get all week."},
+ {s:"Hallgrímskirkja",d:"Day 1",hidden:false,t:"2 min from Aska. Entering the church is free; the <b>tower costs ~1,500 ISK</b> and is worth it — elevator most of the way, then a short stair. Best 360° view in the city."},
+ {s:"Brauð & Co",d:"Day 1",hidden:true,t:"The rainbow-painted bakery 3 min from the church. <b>Closes around 5 PM</b> and popular items sell out — hit it early in the walk, not at the end. Cinnamon roll is the move."},
+ {s:"Sun Voyager",d:"Day 1",hidden:false,t:"On the seafront path, 5 min from Harpa. Free, always open. Shoot it at golden hour with the mountains behind — it's a steel ship sculpture, not a Viking replica."},
+ {s:"Þingvellir",d:"Day 2",hidden:false,t:"Park at <b>P1 (visitor centre)</b> for the Almannagjá gorge walk — that's the rift between the plates, leading down toward Öxarárfoss. Parking is paid via Parka."},
+ {s:"Geysir",d:"Day 2",hidden:false,t:"<b>Strokkur</b> is the one that actually erupts (every 5–10 min), not Geysir itself. Directly across the road from the car park. Stand <b>upwind</b> — it's boiling water."},
+ {s:"Gullfoss",d:"Day 2",hidden:false,t:"Upper viewpoint is a short walk from the main lot; the <b>lower path</b> gets you closer to the falls and much wetter. Can be icy — grippy soles help."},
+ {s:"Hrunalaug",d:"Day 2",hidden:true,t:"Private farmland — park in the designated lot only, pay the small fee, short walk down. Tiny stone pools, caps ~15 people, <b>no real changing facilities</b> (a small shed). Be quick and respectful; it stays open because visitors behave."},
+ {s:"Kerið",d:"Day 2",hidden:false,t:"Small entry fee at the booth. A rim path circles the crater and <b>stairs lead down to the lake</b> — 15–20 min for the full loop. Red slopes against blue water."},
+ {s:"Seljalandsfoss",d:"Day 3",hidden:false,t:"Paid parking (~900 ISK, Parka app). The path loops a full <b>360° behind the falls</b> — very wet and slippery, waterproofs on. A bridge crosses the river if anyone wants to skip the walk-behind."},
+ {s:"Gljúfrabúi",d:"Day 3",hidden:true,t:"<b>Same car park as Seljalandsfoss.</b> Walk ~500 m (10–15 min) <b>north</b> along the flat gravel path beside the cliffs. Look for a narrow slot in the rock face. To reach the falls you <b>wade a shallow stream</b> (ankle- to knee-deep) or hop stones — waterproof boots needed. Opens into a cathedral-like chamber. Free."},
+ {s:"Skógafoss",d:"Day 3",hidden:false,t:"Walk straight to the base from the lot. <b>527 steps</b> up the eastern flank to the top viewpoint."},
+ {s:"Kvernufoss",d:"Day 3",hidden:true,t:"<b>Park at Skógar Museum</b>, not Skógafoss (~500 ISK via the <b>Parka app</b> — camera-enforced, no machine). Path starts at the <b>far end of the car park</b>, through a gate across farmland, ~750 m / ~20 min into the gorge. Muddy after rain. You can go behind this one too, but there's <b>no proper path</b> — it's a rock scramble."},
+ {s:"Dyrhólaey",d:"Day 3",hidden:false,t:"Two levels: <b>lower</b> lot for the sea-arch view, <b>upper</b> for the lighthouse and cliff panorama. Upper road is steep and can be gated in bad weather."},
+ {s:"Reynisfjara",d:"Day 3",hidden:false,t:"⚠ <b>Sneaker waves are lethal here.</b> Stay well back, never turn your back on the sea, don't get between the water and the rocks. Basalt columns and Hálsanefshellir cave are at the <b>west end</b>."},
+ {s:"Fjaðrárgljúfur",d:"Day 5",hidden:false,t:"Rim trail from the lot with staged viewpoints. The <b>upper path closes seasonally</b> to protect vegetation — the lower viewpoints are the money shots anyway."},
+ {s:"Diamond Beach",d:"Day 5",hidden:false,t:"Lots on <b>both sides of the bridge</b>. Ice piles unevenly — glance at both before choosing. Walk straight from the car park."},
+ {s:"Stokksnes",d:"Day 6",hidden:false,t:"<b>Pay entry at the Viking Café first</b> (it's the gate), then drive through to the beach. Best reflections are on wet sand near the dunes in low light."},
+ {s:"Svartifoss",d:"Day 6",hidden:false,t:"From the <b>Skaftafell visitor centre</b> lot, uphill ~1.8 km each way — roughly 45–60 min round trip. Steady climb, not technical."},
+ {s:"Reykjadalur",d:"Day 7",hidden:false,t:"Trailhead at the end of the road past Hveragerði. ~3 km uphill (45–60 min) to the hot river. <b>Changing screens are at the boardwalk</b> — that's the soaking zone. <b>Further upstream = hotter water.</b>"}
+];
+document.getElementById('guideList').innerHTML=GUIDE.map(function(g){
+  return '<div class="gcard'+(g.hidden?' hid':'')+'"><div class="gh"><span class="gs">'+g.s+'</span>'+
+    (g.hidden?'<span class="gtag">HIDDEN GEM</span>':'')+'<span class="gd">'+g.d+'</span></div>'+
+    '<div class="gt">'+g.t+'</div></div>';
+}).join('');
+
+const FOOD=[
+ {s:"Reykjavík",d:"Day 1–2",t:"<b>Stores:</b> Bónus (Fiskislóð) or Krónan — cheapest. Vínbúðin downtown for alcohol.<br><b>Eat:</b> Bæjarins Beztu hot dogs, Brauð & Co pastries. Happy hours via the <b>Bar hopp</b> app."},
+ {s:"Golden Circle",d:"Day 2",t:"<b>Stores:</b> thin between stops — carry snacks and water from Reykjavík.<br><b>Eat:</b> Friðheimar 3:30 (booked). Backup: café at Geysir."},
+ {s:"Vík",d:"Day 3–4",t:"<b>Stores:</b> <b>Krónan Vík, open 9 AM–9 PM daily</b>, on Route 1 at the east end of town — your main provisioning stop. ⛽ Refuel here (Orkan/ÓB beats N1).<br><b>Eat:</b> Suður-Vík (sit-down Icelandic) · Halldórskaffi (casual) · Black Crust Pizzeria (easy for six) · Smiðjan Brugghús (burgers + craft beer) · Skool Beans (coffee) · Berg at Hotel Vík for a nicer night."},
+ {s:"Kirkjubæjarklaustur",d:"Day 5 & 6",t:"<b>Last real services before the remote east.</b> Small store + N1 — fill the tank both directions.<br><b>Eat:</b> <b>Systrakaffi</b>, your Day 6 lunch. Order the lunch menu, cheaper than dinner."},
+ {s:"Jökulsárlón / Hali",d:"Day 5",t:"<b>No supermarket.</b> Nearest is Höfn (~50 min east) or Klaustur (~1 hr west) — provision in Vík before you leave.<br><b>Eat:</b> café at the lagoon (basic, fine for lunch). <b>Þórbergssetur</b> at Hali for dinner — effectively the only option, and it's on-site."},
+ {s:"Stokksnes",d:"Day 6",t:"The entry gate <i>is</i> the café.<br><b>Eat:</b> <b>Viking Café</b> — heart-shaped Icelandic waffles. Your Day 6 breakfast."},
+ {s:"Selfoss",d:"Day 6–7",t:"<b>Stores:</b> Krónan / Bónus, full-size — last provisioning run. Vínbúðin here too.<br><b>Eat:</b> plenty in town, but you're cooking in at Bella."},
+ {s:"Reykjanes / KEF",d:"Day 7",t:"⛽ <b>Self-refill before drop-off</b> — ACE charges inflated refuel fees. Stations in Keflavík/Njarðvík.<br><b>Eat:</b> dinner airside at KEF before the 7:45 flight."}
+];
+document.getElementById('foodList').innerHTML=FOOD.map(function(g){
+  return '<div class="gcard"><div class="gh"><span class="gs">'+g.s+'</span><span class="gd">'+g.d+'</span></div><div class="gt">'+g.t+'</div></div>';
+}).join('');
+
 const DAYS=[
  {n:1,date:"Wed · Oct 7",title:"Land & Thaw",stay:"Aska",base:"Reykjavík",fire:false,open:true,
   stops:[
@@ -331,8 +401,11 @@ const DAYS=[
   stops:[
    {tm:"11:00",tx:"<b>Seljalandsfoss</b> (walk behind) + hidden <b>Gljúfrabúi</b>.",place:"Seljalandsfoss"},
    {tm:"12:30",tx:"<b>Skógafoss</b> + <b>Kvernufoss</b> behind the museum.",place:"Skogafoss"},
-   {tm:"2:30",tx:"<b>Dyrhólaey</b> arch → <b>Reynisfjara</b>. ⚠ Sneaker waves — stay back.",place:"Reynisfjara Black Sand Beach"},
-   {tm:"4:00",tx:"🛒 Grocery in Vík, check into Reynir.",place:"Guesthouse Reynir Vik"}],
+   {tm:"2:30",tx:"<b>Dyrhólaey</b> arch + lighthouse (no puffins in Oct).",place:"Dyrholaey"},
+   {tm:"3:30",tx:"Late lunch in <b>Vík town</b>.",place:"Vik i Myrdal"},
+   {tm:"4:15",tx:"🛒 Grocery at Krónan, Vík — 2 dinners + 2 breakfasts.",place:"Kronan Vik"},
+   {tm:"4:45",tx:"Check into <b>Reynir</b>, fridge the food.",place:"Guesthouse Reynir Vik"},
+   {tm:"5:45",tx:"<b>Reynisfjara at dusk</b> — 2 min away, buses gone, sunset ~6:25. ⚠ Sneaker waves — never turn your back.",place:"Reynisfjara Black Sand Beach"}],
   meal:"Cook in at Reynir. Best aurora odds — dark & rural."},
  {n:4,date:"Sat · Oct 10",title:"Ice Cave & Sunset Horses",stay:"Reynir",base:"Vík",fire:true,
   stops:[
